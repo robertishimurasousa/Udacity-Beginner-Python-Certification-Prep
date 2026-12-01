@@ -1,8 +1,8 @@
 # Beginner Python PCEP™ Certification Prep
 
-This repository contains the exercises and starter project for Beginner Python PCEP™ Certification Prep, Course 2 of Udacity’s AI Programming with Python Nanodegree Program. The course builds the Python skills used in later data analysis and machine learning coursework. [Nanodegree curriculum](https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) · [Course outline](https://www.udacity.com/course/beginner-python-pcep-certification-prep--cd13568)
+This repository contains the exercises and completed course project for Beginner Python PCEP™ Certification Prep, Course 2 of Udacity’s AI Programming with Python Nanodegree Program. The course builds the Python skills used in later data analysis and machine learning coursework. [Nanodegree curriculum](https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) · [Course outline](https://www.udacity.com/course/beginner-python-pcep-certification-prep--cd13568)
 
-## Lessons
+## Lessons and exercises
 
 | Lesson | What you practice |
 | --- | --- |
@@ -17,24 +17,36 @@ Start with an `Exercise1.ipynb` or `Exercise2.ipynb` notebook and run its cells 
 
 ## Run the notebooks locally
 
-Use a Python 3 kernel with Jupyter or PyCharm. The lesson exercises use Python’s standard library. On macOS or Linux, run these commands from the repository root to launch Jupyter. If `.venv` already exists, start with the second command.
+The lesson exercises use Python’s standard library. For an environment that also runs the assessed project, use Python 3.12. From the repository root on macOS or Linux, create and activate the project environment and install Jupyter Notebook.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install notebook
-jupyter notebook
+```sh
+python3.12 -m venv .venv/pcep
+source .venv/pcep/bin/activate
+python -m pip install notebook==7.6.5
 ```
 
-Open the first exercise and work through the lessons in order. In PyCharm, select the project’s `.venv/bin/python` interpreter for your notebook kernel. [First exercise](Exercises/L1-Python%20Programming%20Fundamentals/Exercise1.ipynb)
+To open the notebooks in Jupyter, run `python -m notebook` from the repository root with the environment active. [First exercise](Exercises/L1-Python%20Programming%20Fundamentals/Exercise1.ipynb)
 
-## Course project
+For PyCharm, register the same environment as a Jupyter kernel. Open the notebook and select **Python 3.12 (Udacity PCEP)** from the kernel menu.
 
-In **A Data-Driven Approach to AI and Python**, you stream samples of electronics reviews and product metadata from Amazon Reviews 2023, explore and filter the data with pandas, then visualize prices and ratings with Matplotlib and Seaborn. The starter notebook guides you through the workflow and includes the code cells and reflection questions to complete. [Project notebook](Project/Udacity%20-%20PCEP%20Project.ipynb) · [Amazon Reviews 2023 dataset](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023)
+```sh
+python -m ipykernel install --user --name udacity-pcep-py312 --display-name "Python 3.12 (Udacity PCEP)"
+```
 
-Use the environment and package versions provided in the Udacity classroom when available. Part 1 of the notebook lists the project dependencies (`datasets`, `pandas`, `matplotlib`, `seaborn`, and `pyarrow`). For local runs, the starter uses a legacy Hugging Face loader with `trust_remote_code`. Hugging Face removed support for that option and for dataset scripts in `datasets` 4.0. [Hugging Face release notes](https://github.com/huggingface/datasets/releases/tag/4.0.0)
+## Assessed project
 
-The notebook’s submission checklist includes the executed notebook with cell outputs, `user_inputs.txt` with your reflection answers, and the `top_products.csv` and `top_products.parquet` exports. Use the Udacity classroom for the submission rubric.
+**A Data-Driven Approach to AI and Python** streams the first 100 Electronics reviews and the first 100 product metadata records from Amazon Reviews 2023. It uses pandas to select products with a title, a numeric price, and an average rating of at least 4.5. The cleaned sample contains 21 products, 12 of which appear in the dashboard for products rated 4.7 or higher. [Project notebook](Project/Udacity%20-%20PCEP%20Project.ipynb) · [Dataset revision used by the notebook](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/tree/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e)
+
+Run the notebook from top to bottom with `Project/` as its working directory so it writes the exports and reflection file beside the notebook. Part 1 verifies the Python and Jupyter versions and installs `datasets`, `pandas`, `matplotlib`, `seaborn`, and `pyarrow` in the selected environment. The setup pins `datasets==2.21.0` to support the Hugging Face dataset script used by the course. [Hugging Face release notes](https://github.com/huggingface/datasets/releases/tag/4.0.0)
+
+The classroom rubric calls for four files.
+
+| File | Contents |
+| --- | --- |
+| [Udacity - PCEP Project.ipynb](Project/Udacity%20-%20PCEP%20Project.ipynb) | Executed notebook with saved cell outputs, figures, and dashboard |
+| [user_inputs.txt](Project/user_inputs.txt) | Answers to all seven reflection questions |
+| [top_products.csv](Project/top_products.csv) | Cleaned product titles, average ratings, and prices |
+| [top_products.parquet](Project/top_products.parquet) | The same product data in Parquet format |
 
 ## Security and license
 
