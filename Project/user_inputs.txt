@@ -5,7 +5,7 @@ Question 1: Describe the data that you see. What are the columns, what data type
 Each row is one customer review. The title and text contain the written review, and rating is a numeric score. The asin, parent_asin, and user_id are identifiers. The timestamp and helpful_vote are integers, verified_purchase is a Boolean, and images contains structured information about any attached images.
 
 Question 2: What do you think of this output above - was this what you expected? Why or why not?
-I expected head() to show a small preview, and it returned five rows. The plain-text output shortened long comments and hid some columns, so I could check that the data had loaded before changing the display settings.
+I expected head() to show a small preview, and it returned five rows. The plain-text display wrapped the columns into blocks and shortened long comments, so the preview was harder to scan before I adjusted the display settings.
 
 Question 3: Describe what we did to the pandas DataFrame in order to change how the outputs are reflected.
 I set Items_To_Print to 10 and passed it to head(). The pandas options let me show all columns in a wider output while shortening long text to 50 characters. These settings changed the preview while preserving the rows and values in the DataFrame.
