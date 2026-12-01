@@ -1,23 +1,23 @@
 Transformational AI: Analyzing Ecommerce Large Datasets for Machine Learning
 Completed by: Robert Ishimura Sousa
 
-Question 1: Describe the data that you see. What are the columns, what data types do you see, and how are the reviews structured?
+Question 1: Describe the data you see. What are the columns and their data types? How is each review structured?
 Each row is one customer review. The title and text contain the written review, and rating is a numeric score. The asin, parent_asin, and user_id are identifiers. The timestamp and helpful_vote are integers, verified_purchase is a Boolean, and images contains structured information about any attached images.
 
-Question 2: What do you think of this output above - was this what you expected? Why or why not?
+Question 2: What did you think of the output above? Was it what you expected? Why or why not?
 I expected head() to show a small preview, and it returned five rows. The plain-text display wrapped the columns into blocks and shortened long comments, so the preview was harder to scan before I adjusted the display settings.
 
-Question 3: Describe what we did to the pandas DataFrame in order to change how the outputs are reflected.
+Question 3: How did we change the way pandas displays the DataFrame?
 I set Items_To_Print to 10 and passed it to head(). The pandas options let me show all columns in a wider output while shortening long text to 50 characters. These settings changed the preview while preserving the rows and values in the DataFrame.
 
-Question 4: Compare the Reviews Metadata dataset (the dataset immediately above this cell) and the Reviews dataset that you analyzed earlier. What are the differences between the 2 datasets?
+Question 4: Compare the product metadata above with the reviews you analyzed earlier. How do the two datasets differ?
 A review row records one user's experience and includes a rating, comment, timestamp, and verification flag. A metadata row describes a catalog product and includes its product title, price, average rating, and rating count. The two tables share parent_asin. A review's rating is an individual score, while the product's average_rating summarizes customer ratings.
 
-Question 5: Which data analysis method you find to be the most insightful or helpful?
+Question 5: Which data analysis method did you find most insightful or helpful?
 I found info() most helpful because it showed row counts, data types, and non-null counts together. It helped me spot the 56 missing or non-numeric prices after conversion and see how the price requirement would reduce the usable sample.
 
-Question 6: What trend (if any) do you notice with price and frequency?
+Question 6: What trend, if any, do you notice in the frequency of different prices?
 The histogram shows more products toward the lower end of the price range. The median is $24.63 and the highest observed price is $909.99, with fewer products at the high end.
 
-Question 7: What trend (if any) do you notice with price and rating?
+Question 7: What trend, if any, do you notice in the relationship between price and rating?
 At the lower end of the price range, products with similar prices have different ratings. The sample Pearson correlation is 0.43, and one product sits far above the others in price. The small sample and the minimum rating of 4.5 limit what I can infer about price and rating across Electronics.

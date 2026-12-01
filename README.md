@@ -17,19 +17,20 @@ Start with an `Exercise1.ipynb` or `Exercise2.ipynb` notebook and run its cells 
 
 ## Run the notebooks locally
 
-The lesson exercises use Python’s standard library. For an environment that also runs the assessed project, use Python 3.12. From the repository root on macOS or Linux, create and activate the project environment and install Jupyter Notebook.
+The lesson exercises use Python’s standard library. For an environment that also runs the assessed project, use Python 3.12. From the repository root on macOS or Linux, create and activate the project environment and install the repository requirements.
 
 ```sh
 python3.12 -m venv .venv/pcep
 source .venv/pcep/bin/activate
-python -m pip install notebook==7.6.5
+python -m pip install -r requirements.txt
 ```
 
 To open the notebooks in Jupyter, run `python -m notebook` from the repository root with the environment active. [First exercise](Exercises/L1-Python%20Programming%20Fundamentals/Exercise1.ipynb)
 
-For PyCharm, register the same environment as a Jupyter kernel. Open the notebook and select **Python 3.12 (Udacity PCEP)** from the kernel menu.
+In PyCharm, set the project interpreter to `.venv/pcep/bin/python` so the editor can resolve the same packages the notebook uses. Register the environment as a Jupyter kernel, then select **Python 3.12 (Udacity PCEP)** in the notebook.
 
 ```sh
+python -m pip install pandas-stubs==2.3.3.260113
 python -m ipykernel install --user --name udacity-pcep-py312 --display-name "Python 3.12 (Udacity PCEP)"
 ```
 
