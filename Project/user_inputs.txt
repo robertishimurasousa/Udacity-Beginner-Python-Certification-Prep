@@ -1,0 +1,23 @@
+Transformational AI: Analyzing Ecommerce Large Datasets for Machine Learning
+Completed by: Robert Ishimura Sousa
+
+Question 1: Describe the data that you see. What are the columns, what data types do you see, and how are the reviews structured?
+Each row is one customer review. The title and text contain the written review, and rating is a numeric score. The asin, parent_asin, and user_id are identifiers. The timestamp and helpful_vote are integers, verified_purchase is a Boolean, and images contains structured information about any attached images.
+
+Question 2: What do you think of this output above - was this what you expected? Why or why not?
+I expected head() to show a small preview, and it returned five rows. The plain-text output shortened long comments and hid some columns, so I could check that the data had loaded before changing the display settings.
+
+Question 3: Describe what we did to the pandas DataFrame in order to change how the outputs are reflected.
+I set Items_To_Print to 10 and passed it to head(). The pandas options let me show all columns in a wider output while shortening long text to 50 characters. These settings changed the preview while preserving the rows and values in the DataFrame.
+
+Question 4: Compare the Reviews Metadata dataset (the dataset immediately above this cell) and the Reviews dataset that you analyzed earlier. What are the differences between the 2 datasets?
+A review row records one user's experience and includes a rating, comment, timestamp, and verification flag. A metadata row describes a catalog product and includes its product title, price, average rating, and rating count. The two tables share parent_asin. A review's rating is an individual score, while the product's average_rating summarizes customer ratings.
+
+Question 5: Which data analysis method you find to be the most insightful or helpful?
+I found info() most helpful because it showed row counts, data types, and non-null counts together. It helped me spot the 56 missing or non-numeric prices after conversion and see how the price requirement would reduce the usable sample.
+
+Question 6: What trend (if any) do you notice with price and frequency?
+The histogram shows more products toward the lower end of the price range. The median is $24.63 and the highest observed price is $909.99, with fewer products at the high end.
+
+Question 7: What trend (if any) do you notice with price and rating?
+At the lower end of the price range, products with similar prices have different ratings. The sample Pearson correlation is 0.43, and one product sits far above the others in price. The small sample and the minimum rating of 4.5 limit what I can infer about price and rating across Electronics.
